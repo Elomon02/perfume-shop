@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Parfum1688</title>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- APP CONTAINER -->
+  <div class="app">
+    <!-- HEADER / TOP BAR -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">P</div>
+        <div class="brand-text">
+          <div class="brand-title">Parfum1688</div>
+          <div class="brand-subtitle">Premium parfumlar do‘koni</div>
+        </div>
+      </div>
+    </header>
+
+<section class="filter-bar">
+  <div class="search-box" id="searchBox">
+    <span class="icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Qidiring…" />
+  </div>
+
+  <select id="categoryFilter">
+    <option value="all">Hammasi</option>
+    <option value="Erkak">Erkak</option>
+    <option value="Ayol">Ayol</option>
+    <option value="Unisex">Unisex</option>
+    <option value="Flakon">Flakon</option>
+  </select>
+</section>
+
+
+
+   <!-- PRODUCTS GRID -->
+<main>
+  <div id="products" class="grid"></div>
+
+  <!-- pastdagi bo‘sh joy -->
+  <div style="height: 120px;"></div>
+
+  <!-- INITIAL LOADING -->
+  <div id="loading" class="loading">Yuklanmoqda…</div>
+
+  <div id="loadMoreContainer" class="load-more-container" style="display:none;">
+    <button id="loadMoreBtn" class="load-more-btn">Yana yuklash</button>
+  </div>
+</main>
+
+  </div>
+
+  <!-- CART FLOATING BUTTON -->
+  <button class="cart-btn" id="cartBtn" type="button" aria-label="Savatcha">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+    </svg>
+    <span id="cartCount" class="count">0</span>
+  </button>
+
+  <!-- CART MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeBtn" type="button" aria-label="Yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        Savatcha
+      </h2>
+
+      <div id="cartItems" class="cart-items"></div>
+      <div id="emptyCart" class="empty" style="display:none">
+        Savatcha bo‘sh
+      </div>
+
+      <div class="clear-all" id="clearAll" style="display:none">
+        <button type="button">Savatchani tozalash</button>
+      </div>
+
+      <form id="form" style="display:none">
+        <div class="form-group">
+          <label for="name">Ism *</label>
+          <input
+            type="text"
+            id="name"
+            required
+            placeholder="Ali Valiev"
+          />
+          <div class="error">Ismni kiriting</div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Manzil *</label>
+          <input
+            type="text"
+            id="address"
+            required
+            placeholder="Toshkent, Chilonzor"
+          />
+          <div class="error">Manzilni kiriting</div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Telefon *</label>
+          <input
+            type="text"
+            id="phone"
+            required
+            placeholder="+998 99 123 45 67"
+            pattern="\+998[0-9]{9}"
+          />
+          <div class="error">Telefon raqamni +998 bilan kiriting</div>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+            Buyurtma berish
+          </button>
+          <button type="button" class="btn btn-secondary" id="cancel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+            Bekor qilish
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX (IMAGE VIEWER) -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button
+        class="lightbox-close"
+        id="lightboxCloseBtn"
+        type="button"
+        aria-label="Yopish"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <img id="lightboxImg" src="" alt="Kattalashtirilgan rasm" />
+
+      <!-- Yuklab olish tugmasi -->
+      <button
+        class="download-btn"
+        id="downloadBtn"
+        type="button"
+        title="Rasmni yuklab olish"
+        onclick="downloadImage()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+
+      <!-- script.js dagi els.downloadLink uchun yashirin <a> -->
+      <a id="downloadLink" style="display:none"></a>
+    </div>
+  </div>
+
+  <!-- MAIN SCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>
